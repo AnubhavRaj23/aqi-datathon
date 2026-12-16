@@ -1,0 +1,546 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<process version="12.2.002">
+  <context>
+    <input />
+    <output />
+    <macros />
+  </context>
+  <operator activated="true" class="process" compatibility="12.2.002" expanded="true" name="Process">
+    <parameter key="logverbosity" value="init" />
+    <parameter key="random_seed" value="2001" />
+    <parameter key="send_mail" value="never" />
+    <parameter key="notification_email" value="" />
+    <parameter key="process_duration_for_mail" value="30" />
+    <parameter key="encoding" value="SYSTEM" />
+    <process expanded="true">
+      <operator activated="true" class="read_csv" compatibility="10.2.000" expanded="true" height="68" name="Read CSV (old)" width="90" x="45" y="34">
+        <parameter key="csv_file" value="D:/anime/AQI_datathon_project/aqi_prepared.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="trim_lines" value="false" />
+        <parameter key="multiline_text" value="false" />
+        <parameter key="use_quotes" value="true" />
+        <parameter key="quotes_character" value="&quot;" />
+        <parameter key="escape_character" value="\" />
+        <parameter key="skip_comments" value="false" />
+        <parameter key="comment_characters" value="#" />
+        <parameter key="starting_row" value="1" />
+        <parameter key="parse_numbers" value="true" />
+        <parameter key="decimal_character" value="." />
+        <parameter key="grouped_digits" value="false" />
+        <parameter key="grouping_character" value="," />
+        <parameter key="infinity_representation" value="" />
+        <parameter key="date_format" value="" />
+        <parameter key="use_header_row" value="true" />
+        <parameter key="header_row" value="1" />
+        <parameter key="first_row_as_names" value="true" />
+        <list key="annotations" />
+        <parameter key="time_zone" value="Asia/Calcutta" />
+        <parameter key="locale" value="English (United States)" />
+        <parameter key="encoding" value="UTF-8" />
+        <parameter key="read_all_values_as_polynominal" value="false" />
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="City.true.polynominal.attribute" />
+          <parameter key="1" value="Date.true.polynominal.attribute" />
+          <parameter key="2" value="Year.true.integer.attribute" />
+          <parameter key="3" value="AQI.true.real.attribute" />
+          <parameter key="4" value="AQI_7day_avg.true.real.attribute" />
+          <parameter key="5" value="PM2.5.true.real.attribute" />
+          <parameter key="6" value="PM10.true.real.attribute" />
+          <parameter key="7" value="NO2.true.real.attribute" />
+          <parameter key="8" value="CO.true.real.attribute" />
+          <parameter key="9" value="SO2.true.real.attribute" />
+          <parameter key="10" value="O3.true.real.attribute" />
+          <parameter key="11" value="Month.true.integer.attribute" />
+          <parameter key="12" value="Tomorrow_Unhealthy.true.binominal.attribute" />
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.002" expanded="true" height="82" name="Set Role (old)" width="90" x="179" y="34">
+        <parameter key="attribute_name" value="Tomorrow_Unhealthy" />
+        <parameter key="target_role" value="label" />
+        <list key="set_additional_roles">
+          <parameter key="City" value="meta_city" />
+          <parameter key="Date" value="meta_date" />
+          <parameter key="Year" value="meta_year" />
+        </list>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="103" name="Copy data (old)" width="90" x="313" y="34" />
+      <operator activated="true" class="filter_examples" compatibility="12.2.002" expanded="true" height="103" name="Train 2015-2018 (old)" width="90" x="447" y="34">
+        <parameter key="parameter_expression" value="" />
+        <parameter key="condition_class" value="custom_filters" />
+        <parameter key="invert_filter" value="false" />
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Year.le.2018" />
+        </list>
+        <parameter key="filters_logic_and" value="true" />
+        <parameter key="filters_check_metadata" value="true" />
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="12.2.002" expanded="true" height="103" name="Test 2019-2020 (old)" width="90" x="581" y="34">
+        <parameter key="parameter_expression" value="" />
+        <parameter key="condition_class" value="custom_filters" />
+        <parameter key="invert_filter" value="false" />
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Year.ge.2019" />
+        </list>
+        <parameter key="filters_logic_and" value="true" />
+        <parameter key="filters_check_metadata" value="true" />
+      </operator>
+      <operator activated="true" class="replace_missing_values" compatibility="12.2.002" expanded="true" height="103" name="Fill missing (train) (old)" width="90" x="715" y="34">
+        <parameter key="return_preprocessing_model" value="false" />
+        <parameter key="attribute_filter_type" value="all" />
+        <parameter key="attribute" value="" />
+        <parameter key="attributes" value="" />
+        <parameter key="use_except_expression" value="false" />
+        <parameter key="value_type" value="attribute_value" />
+        <parameter key="use_value_type_exception" value="false" />
+        <parameter key="except_value_type" value="time" />
+        <parameter key="block_type" value="attribute_block" />
+        <parameter key="use_block_type_exception" value="false" />
+        <parameter key="except_block_type" value="value_matrix_row_start" />
+        <parameter key="invert_selection" value="false" />
+        <parameter key="include_special_attributes" value="false" />
+        <parameter key="default" value="average" />
+        <list key="columns" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Fill missing (test) (old)" width="90" x="45" y="136">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="124" name="Copy train (old)" width="90" x="179" y="136" />
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="124" name="Copy test (old)" width="90" x="313" y="136" />
+      <operator activated="true" class="h2o:logistic_regression" compatibility="10.2.000" expanded="true" height="124" name="Logistic Regression (old)" width="90" x="447" y="136">
+        <parameter key="solver" value="AUTO" />
+        <parameter key="reproducible" value="false" />
+        <parameter key="maximum_number_of_threads" value="4" />
+        <parameter key="use_regularization" value="false" />
+        <parameter key="lambda_search" value="false" />
+        <parameter key="number_of_lambdas" value="0" />
+        <parameter key="lambda_min_ratio" value="0.0" />
+        <parameter key="early_stopping" value="true" />
+        <parameter key="stopping_rounds" value="3" />
+        <parameter key="stopping_tolerance" value="0.001" />
+        <parameter key="standardize" value="true" />
+        <parameter key="non-negative_coefficients" value="false" />
+        <parameter key="add_intercept" value="true" />
+        <parameter key="compute_p-values" value="true" />
+        <parameter key="remove_collinear_columns" value="true" />
+        <parameter key="missing_values_handling" value="MeanImputation" />
+        <parameter key="max_iterations" value="0" />
+        <parameter key="max_runtime_seconds" value="0" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Logistic Regression (old)" width="90" x="581" y="136">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Logistic Regression (old)" width="90" x="743" y="85">
+        <parameter key="manually_set_positive_class" value="false" />
+        <parameter key="main_criterion" value="first" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="classification_error" value="false" />
+        <parameter key="kappa" value="false" />
+        <parameter key="AUC (optimistic)" value="false" />
+        <parameter key="AUC" value="true" />
+        <parameter key="AUC (pessimistic)" value="false" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="lift" value="false" />
+        <parameter key="fallout" value="false" />
+        <parameter key="f_measure" value="true" />
+        <parameter key="false_positive" value="false" />
+        <parameter key="false_negative" value="false" />
+        <parameter key="true_positive" value="false" />
+        <parameter key="true_negative" value="false" />
+        <parameter key="sensitivity" value="false" />
+        <parameter key="specificity" value="false" />
+        <parameter key="youden" value="false" />
+        <parameter key="positive_predictive_value" value="false" />
+        <parameter key="negative_predictive_value" value="false" />
+        <parameter key="psep" value="false" />
+        <parameter key="skip_undefined_labels" value="true" />
+        <parameter key="use_example_weights" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:parallel_decision_tree" compatibility="12.2.002" expanded="true" height="103" name="Decision Tree (old)" width="90" x="45" y="238">
+        <parameter key="criterion" value="gain_ratio" />
+        <parameter key="maximal_depth" value="6" />
+        <parameter key="apply_pruning" value="true" />
+        <parameter key="confidence" value="0.1" />
+        <parameter key="apply_prepruning" value="true" />
+        <parameter key="minimal_gain" value="0.01" />
+        <parameter key="minimal_leaf_size" value="50" />
+        <parameter key="minimal_size_for_split" value="4" />
+        <parameter key="number_of_prepruning_alternatives" value="3" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Decision Tree (old)" width="90" x="179" y="238">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Decision Tree (old)" width="90" x="542" y="146">
+        <parameter key="manually_set_positive_class" value="false" />
+        <parameter key="main_criterion" value="first" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="classification_error" value="false" />
+        <parameter key="kappa" value="false" />
+        <parameter key="AUC (optimistic)" value="false" />
+        <parameter key="AUC" value="true" />
+        <parameter key="AUC (pessimistic)" value="false" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="lift" value="false" />
+        <parameter key="fallout" value="false" />
+        <parameter key="f_measure" value="true" />
+        <parameter key="false_positive" value="false" />
+        <parameter key="false_negative" value="false" />
+        <parameter key="true_positive" value="false" />
+        <parameter key="true_negative" value="false" />
+        <parameter key="sensitivity" value="false" />
+        <parameter key="specificity" value="false" />
+        <parameter key="youden" value="false" />
+        <parameter key="positive_predictive_value" value="false" />
+        <parameter key="negative_predictive_value" value="false" />
+        <parameter key="psep" value="false" />
+        <parameter key="skip_undefined_labels" value="true" />
+        <parameter key="use_example_weights" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.002" expanded="true" height="103" name="Random Forest (old)" width="90" x="447" y="238">
+        <parameter key="number_of_trees" value="100" />
+        <parameter key="criterion" value="gain_ratio" />
+        <parameter key="maximal_depth" value="10" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="confidence" value="0.1" />
+        <parameter key="apply_prepruning" value="false" />
+        <parameter key="minimal_gain" value="0.01" />
+        <parameter key="minimal_leaf_size" value="10" />
+        <parameter key="minimal_size_for_split" value="4" />
+        <parameter key="number_of_prepruning_alternatives" value="3" />
+        <parameter key="random_splits" value="false" />
+        <parameter key="guess_subset_ratio" value="true" />
+        <parameter key="subset_ratio" value="0.2" />
+        <parameter key="voting_strategy" value="confidence vote" />
+        <parameter key="use_local_random_seed" value="false" />
+        <parameter key="local_random_seed" value="1992" />
+        <parameter key="enable_parallel_execution" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Random Forest (old)" width="90" x="581" y="238">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Random Forest (old)" width="90" x="743" y="157">
+        <parameter key="manually_set_positive_class" value="false" />
+        <parameter key="main_criterion" value="first" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="classification_error" value="false" />
+        <parameter key="kappa" value="false" />
+        <parameter key="AUC (optimistic)" value="false" />
+        <parameter key="AUC" value="true" />
+        <parameter key="AUC (pessimistic)" value="false" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="lift" value="false" />
+        <parameter key="fallout" value="false" />
+        <parameter key="f_measure" value="true" />
+        <parameter key="false_positive" value="false" />
+        <parameter key="false_negative" value="false" />
+        <parameter key="true_positive" value="false" />
+        <parameter key="true_negative" value="false" />
+        <parameter key="sensitivity" value="false" />
+        <parameter key="specificity" value="false" />
+        <parameter key="youden" value="false" />
+        <parameter key="positive_predictive_value" value="false" />
+        <parameter key="negative_predictive_value" value="false" />
+        <parameter key="psep" value="false" />
+        <parameter key="skip_undefined_labels" value="true" />
+        <parameter key="use_example_weights" value="true" />
+      </operator>
+      <operator activated="true" class="read_csv" compatibility="10.2.000" expanded="true" height="68" name="Read CSV (fixed)" width="90" x="45" y="414">
+        <parameter key="csv_file" value="D:/anime/AQI_datathon_project/aqi_prepared.csv" />
+        <parameter key="column_separators" value="," />
+        <parameter key="trim_lines" value="false" />
+        <parameter key="multiline_text" value="false" />
+        <parameter key="use_quotes" value="true" />
+        <parameter key="quotes_character" value="&quot;" />
+        <parameter key="escape_character" value="\" />
+        <parameter key="skip_comments" value="false" />
+        <parameter key="comment_characters" value="#" />
+        <parameter key="starting_row" value="1" />
+        <parameter key="parse_numbers" value="true" />
+        <parameter key="decimal_character" value="." />
+        <parameter key="grouped_digits" value="false" />
+        <parameter key="grouping_character" value="," />
+        <parameter key="infinity_representation" value="" />
+        <parameter key="date_format" value="" />
+        <parameter key="use_header_row" value="true" />
+        <parameter key="header_row" value="1" />
+        <parameter key="first_row_as_names" value="true" />
+        <list key="annotations" />
+        <parameter key="time_zone" value="Asia/Calcutta" />
+        <parameter key="locale" value="English (United States)" />
+        <parameter key="encoding" value="UTF-8" />
+        <parameter key="read_all_values_as_polynominal" value="false" />
+        <list key="data_set_meta_data_information">
+          <parameter key="0" value="City.true.polynominal.attribute" />
+          <parameter key="1" value="Date.true.polynominal.attribute" />
+          <parameter key="2" value="Year.true.integer.attribute" />
+          <parameter key="3" value="AQI.true.real.attribute" />
+          <parameter key="4" value="AQI_7day_avg.true.real.attribute" />
+          <parameter key="5" value="PM2\.5.true.real.attribute" />
+          <parameter key="6" value="PM10.true.real.attribute" />
+          <parameter key="7" value="NO2.true.real.attribute" />
+          <parameter key="8" value="CO.true.real.attribute" />
+          <parameter key="9" value="SO2.true.real.attribute" />
+          <parameter key="10" value="O3.true.real.attribute" />
+          <parameter key="11" value="Month.true.integer.attribute" />
+          <parameter key="12" value="Tomorrow_Unhealthy.true.binominal.attribute" />
+        </list>
+        <parameter key="read_not_matching_values_as_missings" value="true" />
+      </operator>
+      <operator activated="true" class="set_role" compatibility="12.2.002" expanded="true" height="82" name="Set Role (fixed)" width="90" x="179" y="414">
+        <parameter key="attribute_name" value="Tomorrow_Unhealthy" />
+        <parameter key="target_role" value="label" />
+        <list key="set_additional_roles">
+          <parameter key="City" value="meta_city" />
+          <parameter key="Date" value="meta_date" />
+          <parameter key="Year" value="meta_year" />
+        </list>
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="103" name="Copy data (fixed)" width="90" x="313" y="414" />
+      <operator activated="true" class="filter_examples" compatibility="12.2.002" expanded="true" height="103" name="Train 2015-2018 (fixed)" width="90" x="447" y="414">
+        <parameter key="parameter_expression" value="" />
+        <parameter key="condition_class" value="custom_filters" />
+        <parameter key="invert_filter" value="false" />
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Year.le.2018" />
+        </list>
+        <parameter key="filters_logic_and" value="true" />
+        <parameter key="filters_check_metadata" value="true" />
+      </operator>
+      <operator activated="true" class="filter_examples" compatibility="12.2.002" expanded="true" height="103" name="Test 2019-2020 (fixed)" width="90" x="581" y="414">
+        <parameter key="parameter_expression" value="" />
+        <parameter key="condition_class" value="custom_filters" />
+        <parameter key="invert_filter" value="false" />
+        <list key="filters_list">
+          <parameter key="filters_entry_key" value="Year.ge.2019" />
+        </list>
+        <parameter key="filters_logic_and" value="true" />
+        <parameter key="filters_check_metadata" value="true" />
+      </operator>
+      <operator activated="true" class="replace_missing_values" compatibility="12.2.002" expanded="true" height="103" name="Fill missing (train) (fixed)" width="90" x="715" y="414">
+        <parameter key="return_preprocessing_model" value="false" />
+        <parameter key="attribute_filter_type" value="all" />
+        <parameter key="attribute" value="" />
+        <parameter key="attributes" value="" />
+        <parameter key="use_except_expression" value="false" />
+        <parameter key="value_type" value="attribute_value" />
+        <parameter key="use_value_type_exception" value="false" />
+        <parameter key="except_value_type" value="time" />
+        <parameter key="block_type" value="attribute_block" />
+        <parameter key="use_block_type_exception" value="false" />
+        <parameter key="except_block_type" value="value_matrix_row_start" />
+        <parameter key="invert_selection" value="false" />
+        <parameter key="include_special_attributes" value="false" />
+        <parameter key="default" value="average" />
+        <list key="columns" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Fill missing (test) (fixed)" width="90" x="45" y="516">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="124" name="Copy train (fixed)" width="90" x="179" y="516" />
+      <operator activated="true" class="multiply" compatibility="12.2.002" expanded="true" height="124" name="Copy test (fixed)" width="90" x="313" y="516" />
+      <operator activated="true" class="h2o:logistic_regression" compatibility="10.2.000" expanded="true" height="124" name="Logistic Regression (fixed)" width="90" x="447" y="516">
+        <parameter key="solver" value="AUTO" />
+        <parameter key="reproducible" value="false" />
+        <parameter key="maximum_number_of_threads" value="4" />
+        <parameter key="use_regularization" value="false" />
+        <parameter key="lambda_search" value="false" />
+        <parameter key="number_of_lambdas" value="0" />
+        <parameter key="lambda_min_ratio" value="0.0" />
+        <parameter key="early_stopping" value="true" />
+        <parameter key="stopping_rounds" value="3" />
+        <parameter key="stopping_tolerance" value="0.001" />
+        <parameter key="standardize" value="true" />
+        <parameter key="non-negative_coefficients" value="false" />
+        <parameter key="add_intercept" value="true" />
+        <parameter key="compute_p-values" value="true" />
+        <parameter key="remove_collinear_columns" value="true" />
+        <parameter key="missing_values_handling" value="MeanImputation" />
+        <parameter key="max_iterations" value="0" />
+        <parameter key="max_runtime_seconds" value="0" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Logistic Regression (fixed)" width="90" x="581" y="516">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Logistic Regression (fixed)" width="90" x="743" y="465">
+        <parameter key="manually_set_positive_class" value="false" />
+        <parameter key="main_criterion" value="first" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="classification_error" value="false" />
+        <parameter key="kappa" value="false" />
+        <parameter key="AUC (optimistic)" value="false" />
+        <parameter key="AUC" value="true" />
+        <parameter key="AUC (pessimistic)" value="false" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="lift" value="false" />
+        <parameter key="fallout" value="false" />
+        <parameter key="f_measure" value="true" />
+        <parameter key="false_positive" value="false" />
+        <parameter key="false_negative" value="false" />
+        <parameter key="true_positive" value="false" />
+        <parameter key="true_negative" value="false" />
+        <parameter key="sensitivity" value="false" />
+        <parameter key="specificity" value="false" />
+        <parameter key="youden" value="false" />
+        <parameter key="positive_predictive_value" value="false" />
+        <parameter key="negative_predictive_value" value="false" />
+        <parameter key="psep" value="false" />
+        <parameter key="skip_undefined_labels" value="true" />
+        <parameter key="use_example_weights" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:parallel_decision_tree" compatibility="12.2.002" expanded="true" height="103" name="Decision Tree (fixed)" width="90" x="45" y="618">
+        <parameter key="criterion" value="gain_ratio" />
+        <parameter key="maximal_depth" value="6" />
+        <parameter key="apply_pruning" value="true" />
+        <parameter key="confidence" value="0.1" />
+        <parameter key="apply_prepruning" value="true" />
+        <parameter key="minimal_gain" value="0.01" />
+        <parameter key="minimal_leaf_size" value="50" />
+        <parameter key="minimal_size_for_split" value="4" />
+        <parameter key="number_of_prepruning_alternatives" value="3" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Decision Tree (fixed)" width="90" x="179" y="618">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Decision Tree (fixed)" width="90" x="542" y="526">
+        <parameter key="manually_set_positive_class" value="false" />
+        <parameter key="main_criterion" value="first" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="classification_error" value="false" />
+        <parameter key="kappa" value="false" />
+        <parameter key="AUC (optimistic)" value="false" />
+        <parameter key="AUC" value="true" />
+        <parameter key="AUC (pessimistic)" value="false" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="lift" value="false" />
+        <parameter key="fallout" value="false" />
+        <parameter key="f_measure" value="true" />
+        <parameter key="false_positive" value="false" />
+        <parameter key="false_negative" value="false" />
+        <parameter key="true_positive" value="false" />
+        <parameter key="true_negative" value="false" />
+        <parameter key="sensitivity" value="false" />
+        <parameter key="specificity" value="false" />
+        <parameter key="youden" value="false" />
+        <parameter key="positive_predictive_value" value="false" />
+        <parameter key="negative_predictive_value" value="false" />
+        <parameter key="psep" value="false" />
+        <parameter key="skip_undefined_labels" value="true" />
+        <parameter key="use_example_weights" value="true" />
+      </operator>
+      <operator activated="true" class="concurrency:parallel_random_forest" compatibility="12.2.002" expanded="true" height="103" name="Random Forest (fixed)" width="90" x="447" y="618">
+        <parameter key="number_of_trees" value="100" />
+        <parameter key="criterion" value="gain_ratio" />
+        <parameter key="maximal_depth" value="10" />
+        <parameter key="apply_pruning" value="false" />
+        <parameter key="confidence" value="0.1" />
+        <parameter key="apply_prepruning" value="false" />
+        <parameter key="minimal_gain" value="0.01" />
+        <parameter key="minimal_leaf_size" value="10" />
+        <parameter key="minimal_size_for_split" value="4" />
+        <parameter key="number_of_prepruning_alternatives" value="3" />
+        <parameter key="random_splits" value="false" />
+        <parameter key="guess_subset_ratio" value="true" />
+        <parameter key="subset_ratio" value="0.2" />
+        <parameter key="voting_strategy" value="confidence vote" />
+        <parameter key="use_local_random_seed" value="false" />
+        <parameter key="local_random_seed" value="1992" />
+        <parameter key="enable_parallel_execution" value="true" />
+      </operator>
+      <operator activated="true" class="apply_model" compatibility="12.2.002" expanded="true" height="82" name="Apply Random Forest (fixed)" width="90" x="581" y="618">
+        <list key="application_parameters" />
+      </operator>
+      <operator activated="true" class="performance_binominal_classification" compatibility="12.2.002" expanded="true" height="82" name="Score Random Forest (fixed)" width="90" x="743" y="537">
+        <parameter key="manually_set_positive_class" value="false" />
+        <parameter key="main_criterion" value="first" />
+        <parameter key="accuracy" value="true" />
+        <parameter key="classification_error" value="false" />
+        <parameter key="kappa" value="false" />
+        <parameter key="AUC (optimistic)" value="false" />
+        <parameter key="AUC" value="true" />
+        <parameter key="AUC (pessimistic)" value="false" />
+        <parameter key="precision" value="true" />
+        <parameter key="recall" value="true" />
+        <parameter key="lift" value="false" />
+        <parameter key="fallout" value="false" />
+        <parameter key="f_measure" value="true" />
+        <parameter key="false_positive" value="false" />
+        <parameter key="false_negative" value="false" />
+        <parameter key="true_positive" value="false" />
+        <parameter key="true_negative" value="false" />
+        <parameter key="sensitivity" value="false" />
+        <parameter key="specificity" value="false" />
+        <parameter key="youden" value="false" />
+        <parameter key="positive_predictive_value" value="false" />
+        <parameter key="negative_predictive_value" value="false" />
+        <parameter key="psep" value="false" />
+        <parameter key="skip_undefined_labels" value="true" />
+        <parameter key="use_example_weights" value="true" />
+      </operator>
+      <connect from_op="Read CSV (old)" from_port="output" to_op="Set Role (old)" to_port="example set input" />
+      <connect from_op="Set Role (old)" from_port="example set output" to_op="Copy data (old)" to_port="input" />
+      <connect from_op="Copy data (old)" from_port="output 1" to_op="Train 2015-2018 (old)" to_port="example set input" />
+      <connect from_op="Copy data (old)" from_port="output 2" to_op="Test 2019-2020 (old)" to_port="example set input" />
+      <connect from_op="Train 2015-2018 (old)" from_port="example set output" to_op="Fill missing (train) (old)" to_port="example set input" />
+      <connect from_op="Test 2019-2020 (old)" from_port="example set output" to_op="Fill missing (test) (old)" to_port="unlabelled data" />
+      <connect from_op="Fill missing (train) (old)" from_port="example set output" to_op="Copy train (old)" to_port="input" />
+      <connect from_op="Fill missing (train) (old)" from_port="preprocessing model" to_op="Fill missing (test) (old)" to_port="model" />
+      <connect from_op="Fill missing (test) (old)" from_port="labelled data" to_op="Copy test (old)" to_port="input" />
+      <connect from_op="Copy train (old)" from_port="output 1" to_op="Logistic Regression (old)" to_port="training set" />
+      <connect from_op="Copy train (old)" from_port="output 2" to_op="Decision Tree (old)" to_port="training set" />
+      <connect from_op="Copy train (old)" from_port="output 3" to_op="Random Forest (old)" to_port="training set" />
+      <connect from_op="Copy test (old)" from_port="output 1" to_op="Apply Logistic Regression (old)" to_port="unlabelled data" />
+      <connect from_op="Copy test (old)" from_port="output 2" to_op="Apply Decision Tree (old)" to_port="unlabelled data" />
+      <connect from_op="Copy test (old)" from_port="output 3" to_op="Apply Random Forest (old)" to_port="unlabelled data" />
+      <connect from_op="Logistic Regression (old)" from_port="model" to_op="Apply Logistic Regression (old)" to_port="model" />
+      <connect from_op="Apply Logistic Regression (old)" from_port="labelled data" to_op="Score Logistic Regression (old)" to_port="labelled data" />
+      <connect from_op="Score Logistic Regression (old)" from_port="performance" to_port="result 1" />
+      <connect from_op="Decision Tree (old)" from_port="model" to_op="Apply Decision Tree (old)" to_port="model" />
+      <connect from_op="Apply Decision Tree (old)" from_port="labelled data" to_op="Score Decision Tree (old)" to_port="labelled data" />
+      <connect from_op="Score Decision Tree (old)" from_port="performance" to_port="result 2" />
+      <connect from_op="Random Forest (old)" from_port="model" to_op="Apply Random Forest (old)" to_port="model" />
+      <connect from_op="Apply Random Forest (old)" from_port="labelled data" to_op="Score Random Forest (old)" to_port="labelled data" />
+      <connect from_op="Score Random Forest (old)" from_port="performance" to_port="result 3" />
+      <connect from_op="Copy data (old)" from_port="output 3" to_port="result 4" />
+      <connect from_op="Read CSV (fixed)" from_port="output" to_op="Set Role (fixed)" to_port="example set input" />
+      <connect from_op="Set Role (fixed)" from_port="example set output" to_op="Copy data (fixed)" to_port="input" />
+      <connect from_op="Copy data (fixed)" from_port="output 1" to_op="Train 2015-2018 (fixed)" to_port="example set input" />
+      <connect from_op="Copy data (fixed)" from_port="output 2" to_op="Test 2019-2020 (fixed)" to_port="example set input" />
+      <connect from_op="Train 2015-2018 (fixed)" from_port="example set output" to_op="Fill missing (train) (fixed)" to_port="example set input" />
+      <connect from_op="Test 2019-2020 (fixed)" from_port="example set output" to_op="Fill missing (test) (fixed)" to_port="unlabelled data" />
+      <connect from_op="Fill missing (train) (fixed)" from_port="example set output" to_op="Copy train (fixed)" to_port="input" />
+      <connect from_op="Fill missing (train) (fixed)" from_port="preprocessing model" to_op="Fill missing (test) (fixed)" to_port="model" />
+      <connect from_op="Fill missing (test) (fixed)" from_port="labelled data" to_op="Copy test (fixed)" to_port="input" />
+      <connect from_op="Copy train (fixed)" from_port="output 1" to_op="Logistic Regression (fixed)" to_port="training set" />
+      <connect from_op="Copy train (fixed)" from_port="output 2" to_op="Decision Tree (fixed)" to_port="training set" />
+      <connect from_op="Copy train (fixed)" from_port="output 3" to_op="Random Forest (fixed)" to_port="training set" />
+      <connect from_op="Copy test (fixed)" from_port="output 1" to_op="Apply Logistic Regression (fixed)" to_port="unlabelled data" />
+      <connect from_op="Copy test (fixed)" from_port="output 2" to_op="Apply Decision Tree (fixed)" to_port="unlabelled data" />
+      <connect from_op="Copy test (fixed)" from_port="output 3" to_op="Apply Random Forest (fixed)" to_port="unlabelled data" />
+      <connect from_op="Logistic Regression (fixed)" from_port="model" to_op="Apply Logistic Regression (fixed)" to_port="model" />
+      <connect from_op="Apply Logistic Regression (fixed)" from_port="labelled data" to_op="Score Logistic Regression (fixed)" to_port="labelled data" />
+      <connect from_op="Score Logistic Regression (fixed)" from_port="performance" to_port="result 5" />
+      <connect from_op="Decision Tree (fixed)" from_port="model" to_op="Apply Decision Tree (fixed)" to_port="model" />
+      <connect from_op="Apply Decision Tree (fixed)" from_port="labelled data" to_op="Score Decision Tree (fixed)" to_port="labelled data" />
+      <connect from_op="Score Decision Tree (fixed)" from_port="performance" to_port="result 6" />
+      <connect from_op="Random Forest (fixed)" from_port="model" to_op="Apply Random Forest (fixed)" to_port="model" />
+      <connect from_op="Apply Random Forest (fixed)" from_port="labelled data" to_op="Score Random Forest (fixed)" to_port="labelled data" />
+      <connect from_op="Score Random Forest (fixed)" from_port="performance" to_port="result 7" />
+      <connect from_op="Copy data (fixed)" from_port="output 3" to_port="result 8" />
+      <portSpacing port="source_input 1" spacing="0" />
+      <portSpacing port="sink_result 1" spacing="0" />
+      <portSpacing port="sink_result 2" spacing="0" />
+      <portSpacing port="sink_result 3" spacing="0" />
+      <portSpacing port="sink_result 4" spacing="0" />
+      <portSpacing port="sink_result 5" spacing="0" />
+      <portSpacing port="sink_result 6" spacing="0" />
+      <portSpacing port="sink_result 7" spacing="0" />
+      <portSpacing port="sink_result 8" spacing="0" />
+      <portSpacing port="sink_result 9" spacing="0" />
+    </process>
+  </operator>
+</process>
