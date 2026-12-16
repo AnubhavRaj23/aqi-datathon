@@ -34,7 +34,7 @@ Test cases: (300, 280, 180) gives Warning. (80, 90, 35) gives no warning. Delhi,
 - 1:30 Winter and city patterns (slides 4-5)
 - 2:15 Models against the baseline (slide 6)
 - 3:00 Drivers and failures (slides 7-8)
-- 3:45 Live demo: open `demo.html` (works offline). "You against our model, five rounds."
+- 3:45 Live demo: open `demo.html` in Chrome or Edge (works offline), press F11 for full screen, then **Start**. "You against our model, five rounds. The sky shows how bad the air is."
   1. The page shows a random real day: one city and its last 7 days of AQI. A judge says Yes or No: will tomorrow be above 200?
   2. The model's answer appears, then the real one, then who was correct.
   3. After five rounds it shows the final score. Short on time? Play two or three rounds and stop.
