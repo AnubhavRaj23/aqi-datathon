@@ -1,0 +1,4 @@
+mendix/deployment/
+mendix/releases/
+mendix/.mendix-cache/
+*.mpr.lock
