@@ -34,11 +34,10 @@ Test cases: (300, 280, 180) gives Warning. (80, 90, 35) gives no warning. Delhi,
 - 1:30 Winter and city patterns (slides 4-5)
 - 2:15 Models against the baseline (slide 6)
 - 3:00 Drivers and failures (slides 7-8)
-- 3:45 Live demo: open `demo.html` (works offline).
-  1. It opens on Delhi, 30 Nov 2019. "Under 200 for four days. Will tomorrow go above 200?" A judge answers; the page shows both predictions and the real 257.
-  2. "Now you pick: any city, any day in the test years." Click a city and choose a date, or press **Another day**.
-  3. Press **Play all 18 months** (25 seconds). Both methods run through all 11,302 test calls: 730 wrong calls against 540.
-  4. If there is time, type (175, 193.3, 96.96) into the Mendix app.
+- 3:45 Live demo: open `demo.html` (works offline). "You against our model, five rounds."
+  1. The page shows a random real day: one city and its last 7 days of AQI. A judge says Yes or No: will tomorrow be above 200?
+  2. The model's answer appears, then the real one, then who was correct.
+  3. After five rounds it shows the final score. Short on time? Play two or three rounds and stop.
 - 4:30 Takeaway (slide 9)
 
 ## Likely judge questions
@@ -48,5 +47,6 @@ Test cases: (300, 280, 180) gives Warning. (80, 90, 35) gives no warning. Delhi,
 - **Why is the app's model different?** A 3-level tree can be written as rules in Mendix. It was built in Python, so its score (F1 0.852) is not comparable with the AI Studio table.
 - **Why does AI Studio say positive class No?** It picked the label order itself; we report the Yes class from the confusion matrix.
 - **Is the demo running the model live?** No. `build_demo.py` trains the Python Random Forest from `crosscheck.py` on 2015-2018 and saves its predictions for 2019-2020 into the page, so it works without internet. The Mendix app uses a smaller tree, so the two can disagree on some days.
-- **What if the model gets a day wrong in the demo?** Say so. On days with AQI between 150 and 250 it is right 79% of the time, against 69% for "same as today".
+- **What if the model loses a round?** Say so. The game only uses hard days (today's AQI between 150 and 250). On those the model is right about 80% of the time, so expect about one miss in five rounds.
+- **Is the game fair?** The model sees more than the player: today's PM2.5, PM10, NO2, CO, SO2 and O3, the 7-day average and the month. Say that if asked; it is the point of using a model.
 - **What is PM2.5?** Particles under 2.5 microns that reach deep into the lungs.
