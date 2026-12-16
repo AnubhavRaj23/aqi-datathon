@@ -26,7 +26,7 @@ or ($Reading/AQI > 197.5 and $Reading/Avg7 > 226.65)
 
 5. The page needs a `Reading` object to show: open it from a microflow that creates one.
 
-Test cases: (300, 280, 180) gives Warning. (80, 90, 35) gives no warning.
+Test cases: (300, 280, 180) gives Warning. (80, 90, 35) gives no warning. Delhi, 30 Nov 2019: (175, 193.3, 96.96) gives Warning, and the next day was 257.
 
 ## 3. 5-minute demo
 - 0:00 Hook: "AQI tells you about air you already breathed. We warn you a day early." (slides 1-2)
@@ -34,7 +34,7 @@ Test cases: (300, 280, 180) gives Warning. (80, 90, 35) gives no warning.
 - 1:30 Winter and city patterns (slides 4-5)
 - 2:15 Models against the baseline (slide 6)
 - 3:00 Drivers and failures (slides 7-8)
-- 3:45 Live app: enter both test cases
+- 3:45 Live demo: open `delhi_demo.html` (works offline). "This is Delhi, 30 November 2019, under 200 for four days. Will tomorrow go above 200?" Let a judge answer, show the two predictions, then the real 257. Then type the same three numbers into the Mendix app.
 - 4:30 Takeaway (slide 9)
 
 ## Likely judge questions
